@@ -168,6 +168,44 @@ export const project: CmsProjectConfig = {
     },
   },
 
+  // Image guidance (the CMS 1.22): where each image field's picture shows
+  // on the site, measured from its CSS (2026-11-30): its widest box on a
+  // tablet or desktop (up to a 1920px window) and on a 390px phone, in CSS
+  // pixels, so the field recommends the size its spot needs and warns
+  // about one far larger or too small. The fields no page draws yet (the
+  // home page's slider, recognition and influence photos, its get-in-touch
+  // portrait, the Influence hero) are left out: the Studio judges them by
+  // their names until they show.
+  images: {
+    fields: {
+      // the logos: the home logo wall and the Explore cards' orbit, the partner cards (white artwork, fitted in its box)
+      'client.logo': {kind: 'logo', width: 250, phone: 99, height: 105},
+      'partner.logo': {kind: 'logo', width: 232, phone: 77, height: 94},
+      // Partners: the portrait in the statement's first column
+      'partnersPage.statement.image': {kind: 'portrait', width: 395, phone: 250},
+      // a partner: the archive's card (3:4), the case study's wide picture and its gallery
+      'partner.coverImage': {kind: 'card', width: 395, phone: 124, aspect: 3 / 4},
+      'partner.caseStudy.image': {kind: 'photo', width: 868, phone: 307},
+      'partner.caseStudy.gallery[]': {kind: 'photo', width: 868, phone: 307},
+      // a project: its cover (the Architecture slider, its hero band, the next project's full screen), its full-width plates and galleries
+      'project.coverImage': {kind: 'full', width: 1920, phone: 390},
+      'project.content[]': {kind: 'full', width: 1920, phone: 390},
+      'project.content[].images[]': {kind: 'photo', width: 850, phone: 299},
+      // the shop: a product's card (4:3), its header, its two wide photos and its map
+      'shopItem.card.image': {kind: 'card', width: 345, phone: 257, aspect: 4 / 3},
+      'shopItem.header.image': {kind: 'full', width: 1920, phone: 390},
+      'shopItem.overview.image': {kind: 'wide', width: 1760, phone: 299, aspect: 1280 / 738},
+      'shopItem.whatYouGet.image': {kind: 'wide', width: 1760, phone: 299, aspect: 1280 / 738},
+      'shopItem.atlas.image': {kind: 'full', width: 1920, phone: 390, aspect: 3542 / 1996},
+      // the home page: the Partners card's photo and the Shop & Courses fan (each where the cards fall back to them)
+      'homePage.partners.images[]': {kind: 'photo', width: 454, phone: 299},
+      'homePage.courses.images[]': {kind: 'card', width: 454, phone: 299},
+      // the parked home hero (/parked): the dial's round photo (hidden on a phone) and the full-screen background
+      'homePage.hero.slides[].photo': {kind: 'thumbnail', width: 170, phone: 0, aspect: 1},
+      'homePage.hero.slides[].background': {kind: 'full', width: 1920, phone: 390},
+    },
+  },
+
   plugins: [
     // Staging sits behind Vercel Authentication. This tool stores Vercel's
     // "Protection Bypass for Automation" secret in the dataset (a private
