@@ -5,6 +5,7 @@ import {defineLocations} from 'sanity/presentation'
 import {vercelProtectionBypassTool} from '@sanity/vercel-protection-bypass'
 import type {CmsProjectConfig} from '@stasiosdesign/sanity-cms'
 import {StudioIcon} from './components/StudioIcon'
+import {FORMS} from './forms'
 import {schemaTypes} from './schemaTypes'
 import {PAGES} from './schemaTypes/pages'
 
@@ -68,6 +69,16 @@ export const project: CmsProjectConfig = {
     // datasets staging and production (the defaults). A live publish that
     // doesn't rebuild the site points to the deploy webhook in the README.
     rebuildHelp: 'check the Sanity webhook (README)',
+  },
+
+  // The forms Tomrow Studios fills in, in Collaboration (forms/, one file each, 30 Dec
+  // 2026): the project's Google Forms, moved here with their answers. No
+  // `notify`: submitting one emails nobody; the Studio says so instead.
+  clientForms: {
+    forms: FORMS,
+    // Who asks the questions and reads everyone's answers: Stas. Anyone else
+    // sees only what they filled in themselves.
+    team: ['pngz4E2Ui'],
   },
 
   schema: {
