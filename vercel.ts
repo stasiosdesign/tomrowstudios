@@ -24,9 +24,12 @@ export const config: VercelConfig = {
   // the Studio, GitHub's workflows or these notes; a CMS release records its
   // version on both branches) don't rebuild it: the Hobby plan allows few
   // deployments a day. Exit 0 skips the build; anything else builds,
-  // including when the last deployed commit can't be compared.
+  // including when the last deployed commit can't be compared: Vercel clones
+  // only the latest commits, and git then answers 128, which Vercel takes as
+  // a failed deployment unless it is made a 1 (7 to 30 Dec 2026, when every
+  // staging deployment failed for it).
   ignoreCommand:
-    'if [ "$VERCEL_ENV" = "production" ]; then exit 1; fi; git diff --quiet "${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}" HEAD -- . ":(exclude)studio" ":(exclude).github" ":(exclude).claude" ":(exclude)CLAUDE.md" ":(exclude)README.md"',
+    'if [ "$VERCEL_ENV" = "production" ]; then exit 1; fi; git diff --quiet "${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}" HEAD -- . ":(exclude)studio" ":(exclude).github" ":(exclude).claude" ":(exclude)CLAUDE.md" ":(exclude)README.md" || exit 1',
   cleanUrls: true,
   trailingSlash: false,
   redirects: [
