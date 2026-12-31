@@ -1,8 +1,6 @@
 import type {ClientForm} from '@stasiosdesign/sanity-cms'
 
-/* The Google Form “Partners Case Study Form” (June 2026), its words and their order as they
-   were there; what was answered in it came across too (30 December 2026).
-   Filled in once for each case study. */
+/* Filled in once for each case study. */
 
 export const partnersCaseStudy: ClientForm = {
   id: 'partners-case-study',
@@ -25,6 +23,7 @@ export const partnersCaseStudy: ClientForm = {
           label: 'What changed as a result?',
           help: 'Metrics are great if you have them, but qualitative data and reasoning are just as valuable.',
         },
+        {id: 'anything-else', kind: 'long', label: 'Anything else we should know about this client?'},
       ],
       notes: [
         {

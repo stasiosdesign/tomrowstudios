@@ -1,8 +1,6 @@
 import type {ClientForm} from '@stasiosdesign/sanity-cms'
 
-/* The Google Form “Architectural Project Form” (June 2026), its words and their order as they
-   were there; what was answered in it came across too (30 December 2026).
-   Filled in once for each project. */
+/* Filled in once for each project. */
 
 export const architecturalProject: ClientForm = {
   id: 'architectural-project',

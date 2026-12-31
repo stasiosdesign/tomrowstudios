@@ -1,8 +1,5 @@
 import type {ClientForm, FormImage} from '@stasiosdesign/sanity-cms'
 
-/* The Google Form “Page Content / Info Form” (June 2026), its words and their order as they
-   were there; what was answered in it came across too (30 December 2026). */
-
 const IMG_SITEMAP: FormImage = {
   src: '/static/forms/sitemap.webp',
   alt: 'The site map: Homepage, then Influence, Partners (with its side panel and archive), Shop (with its product page) and Architecture (with its project page)',

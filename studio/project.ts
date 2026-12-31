@@ -72,12 +72,12 @@ export const project: CmsProjectConfig = {
   },
 
   // The forms Tomrow Studios fills in, in Collaboration (forms/, one file each, 30 Dec
-  // 2026): the project's Google Forms, moved here with their answers. No
-  // `notify`: submitting one emails nobody; the Studio says so instead.
+  // 2026). No `notify`: submitting one emails nobody; the Studio says so
+  // instead.
   clientForms: {
     forms: FORMS,
-    // Who asks the questions and reads everyone's answers: Stas. Anyone else
-    // sees only what they filled in themselves.
+    // Who asks the questions, and is told when a form is submitted: Stas.
+    // Everyone in the project can read and edit the answers.
     team: ['pngz4E2Ui'],
   },
 
